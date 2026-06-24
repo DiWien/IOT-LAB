@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Security Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="dashboard-header">
+        <div>
+            <p class="subtitle">Real-time IoT Threat Detection IOT LAB KMA - HOÀNG LONG - ĐÌNH QUÂN</p>
+            <h1>IoT Security Monitoring Dashboard</h1>
+        </div>
+        <div class="header-side">
+            <div id="liveClock" class="live-clock">--:--:--</div>
+            <div class="header-badge">Information Security Demo</div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="devicesTab">Devices Control</button>
+            <button class="tab-button" data-tab="monitoringTab">Real-time Monitoring</button>
+            <button class="tab-button" data-tab="serverTab">Information Server</button>
+            <button class="tab-button" data-tab="riskTab">Risk Center</button>
+            <button class="tab-button" data-tab="securityDemoTab">Security Demo</button>
+            <button class="tab-button" data-tab="reportTab">Report</button>
+            <button class="tab-button" data-tab="logsTab">Log</button>
+            <button class="tab-button" data-tab="settingsTab">Settings</button>
+        </nav>
+
+        <section class="summary-grid">
+            <article class="summary-card">
+                <span>Total Devices</span>
+                <strong id="totalDevices">0</strong>
+            </article>
+            <article class="summary-card online-card">
+                <span>Online Devices</span>
+                <strong id="onlineDevices">0</strong>
+            </article>
+            <article class="summary-card offline-card">
+                <span>Offline Devices</span>
+                <strong id="offlineDevices">0</strong>
+            </article>
+            <article class="summary-card alert-card">
+                <span>Total Logs</span>
+                <strong id="totalAlerts">0</strong>
+            </article>
+        </section>
+
+        <section id="devicesTab" class="tab-panel active">
+            <section class="panel full-width">
+                <div class="panel-header">
+                    <div>
+                        <h2>Device Status Table</h2>
+                        <span>Turn devices on/off and update status</span>
+                    </div>
+                    <div class="demo-lab-controls">
+                        <button id="autoDemoButton" class="action-button success">Start Auto Demo Lab</button>
+                        <button id="stopDemoButton" class="action-button danger" disabled>Stop</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Device ID</th>
+                                <th>Device Name</th>
+                                <th>Network</th>
+                                <th>Ping</th>
+                                <th>Status</th>
+                                <th>Mitigation</th>
+                                <th>Last Seen</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deviceTableBody">
+                            <tr><td colspan="8">Loading devices...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section id="monitoringTab" class="tab-panel">
+            <section class="content-grid">
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>Line Chart</h2>
+                        <span>Temperature & Humidity</span>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="sensorChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="panel clock-panel">
+                    <div class="panel-header">
+                        <h2>Real-time Clock</h2>
+                        <span>Live identification timer</span>
+                    </div>
+                    <div id="largeClock" class="large-clock">--:--:--</div>
+                    <div id="largeDate" class="large-date">Loading...</div>
+                </section>
+            </section>
+
+            <section class="panel full-width">
+                <div class="panel-header">
+                    <h2>Sensor Data Table</h2>
+                    <span>Latest telemetry records</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Device ID</th>
+                                <th>Temperature</th>
+                                <th>Humidity</th>
+                                <th>Motion</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sensorDataTableBody">
+                            <tr><td colspan="5">Loading sensor data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section id="serverTab" class="tab-panel">
+            <section class="panel full-width">
+                <div class="panel-header">
+                    <h2>Information Server</h2>
+                    <span>CPU, RAM, disk and temperature monitoring</span>
+                </div>
+                <div class="server-grid">
+                    <article class="server-card"><span>CPU</span><strong id="serverCpu">N/A</strong><small id="serverCpuDetail">N/A</small></article>
+                    <article class="server-card"><span>RAM</span><strong id="serverRam">N/A</strong><small id="serverRamDetail">N/A</small></article>
+                    <article class="server-card"><span>Disk</span><strong id="serverDisk">N/A</strong><small id="serverDiskDetail">N/A</small></article>
+                    <article class="server-card"><span>Temp</span><strong id="serverTemp">N/A</strong><small id="serverPlatform">N/A</small></article>
+                    <article class="server-card"><span>Operating System</span><strong id="serverOs">N/A</strong><small id="serverOsDetail">N/A</small></article>
+                    <article class="server-card"><span>Host</span><strong id="serverHost">N/A</strong><small id="serverIp">N/A</small></article>
+                    <article class="server-card"><span>Runtime</span><strong id="serverPython">N/A</strong><small id="serverPid">N/A</small></article>
+                    <article class="server-card"><span>Architecture</span><strong id="serverArch">N/A</strong><small id="serverProcessor">N/A</small></article>
+                </div>
+            </section>
+        </section>
+
+        <section id="riskTab" class="tab-panel">
+            <section class="content-grid">
+                <section class="panel">
+                    <div class="panel-header"><h2>Risk Score Chart</h2><span>Device risk level based on alerts, status and ping</span></div>
+                    <div class="chart-box"><canvas id="riskChart"></canvas></div>
+                </section>
+                <section class="panel">
+                    <div class="panel-header"><h2>OWASP IoT Mapping</h2><span>Alert mapping to OWASP IoT Top 10</span></div>
+                    <div class="chart-box"><canvas id="owaspChart"></canvas></div>
+                </section>
+            </section>
+            <section class="panel full-width">
+                <div class="panel-header"><h2>Risk Register</h2><span>Device trust and risk score</span></div>
+                <div id="riskRegister" class="risk-register"></div>
+            </section>
+        </section>
+
+        <section id="datasetTab" class="tab-panel">
+            <section class="content-grid">
+                <section class="panel">
+                    <div class="panel-header"><h2>Dataset Label Distribution</h2><span>Normal/Botnet ratio from CSV</span></div>
+                    <div class="chart-box"><canvas id="datasetLabelChart"></canvas></div>
+                </section>
+                <section class="panel">
+                    <div class="panel-header"><h2>Top Destination Ports</h2><span>Services targeted by traffic</span></div>
+                    <div class="chart-box"><canvas id="datasetPortChart"></canvas></div>
+                </section>
+            </section>
+            <section class="panel full-width">
+                <div class="panel-header"><h2>Selected IoT Monitoring Features</h2><span>Lọc feature liên quan đến hệ thống giám sát IoT</span></div>
+                <div id="datasetSummary" class="assessment-box">Loading dataset...</div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Feature</th><th>Group</th><th>Meaning</th><th>IoT Monitoring Usage</th><th>Min</th><th>Max</th><th>Avg</th></tr></thead>
+                        <tbody id="datasetFeatureTable"><tr><td colspan="7">Loading features...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="panel full-width">
+                <div class="panel-header"><h2>Dataset Evaluation</h2><span>Metrics and recommendations</span></div>
+                <div id="datasetEvaluation" class="playbook-list"></div>
+            </section>
+        </section>
+
+        <section id="reportTab" class="tab-panel">
+            <section class="content-grid">
+                <section class="panel">
+                    <div class="panel-header"><h2>Lab Scoreboard</h2><span>Detection, mitigation and response score</span></div>
+                    <div id="scoreboard" class="scoreboard-grid"></div>
+                </section>
+                <section class="panel">
+                    <div class="panel-header"><h2>Incident Playbooks</h2><span>Checklist xử lý sự cố</span></div>
+                    <div id="playbookList" class="playbook-list"></div>
+                </section>
+            </section>
+            <section class="panel full-width">
+                <div class="panel-header">
+                    <div><h2>Incident Report Preview</h2><span>Báo cáo chi tiết và đánh giá có thể tải xuống</span></div>
+                    <div class="demo-lab-controls">
+                        <button id="copyReportButton" class="action-button">Copy Report</button>
+                        <button id="downloadReportButton" class="action-button success">Download TXT</button>
+                    </div>
+                </div>
+                <div id="assessmentBox" class="assessment-box">Loading assessment...</div>
+                <pre id="incidentReport" class="incident-report">Loading report...</pre>
+            </section>
+        </section>
+
+        <section id="securityDemoTab" class="tab-panel">
+            <section class="panel full-width security-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Security Demo Lab</h2>
+                        <span>Các kịch bản giả định về an toàn thông tin IoT</span>
+                    </div>
+                    <button class="security-demo-button run-all" data-scenario="all">Run All Scenarios</button>
+                </div>
+                <div id="securityImpactBox" class="security-impact-box">
+                    <strong>Impact Preview</strong>
+                    <span>Chọn một kịch bản để thấy thiết bị bị ảnh hưởng, trạng thái thay đổi và dữ liệu cảm biến bất thường.</span>
+                </div>
+                <div class="security-demo-grid">
+                    <button class="security-demo-button" data-scenario="unknown-device"><strong>Unknown Device</strong><span>Thiết bị lạ truy cập trái phép</span></button>
+                    <button class="security-demo-button" data-scenario="invalid-api-key"><strong>Invalid API Key</strong><span>Khóa API sai hoặc bị đánh cắp</span></button>
+                    <button class="security-demo-button" data-scenario="spoofing"><strong>Device Spoofing</strong><span>Giả mạo Device ID</span></button>
+                    <button class="security-demo-button" data-scenario="spam"><strong>Spam / DoS</strong><span>Gửi request liên tục</span></button>
+                    <button class="security-demo-button" data-scenario="invalid-data"><strong>Invalid Data</strong><span>Payload thiếu trường dữ liệu</span></button>
+                    <button class="security-demo-button" data-scenario="abnormal-value"><strong>Abnormal Value</strong><span>Giá trị cảm biến bất thường</span></button>
+                    <button class="security-demo-button" data-scenario="high-temperature"><strong>High Temperature</strong><span>Nhiệt độ vượt ngưỡng</span></button>
+                    <button class="security-demo-button" data-scenario="high-humidity"><strong>High Humidity</strong><span>Độ ẩm vượt ngưỡng</span></button>
+                    <button class="security-demo-button" data-scenario="offline"><strong>Device Offline</strong><span>Thiết bị mất kết nối</span></button>
+                    <button class="security-demo-button" data-scenario="firmware"><strong>Firmware Tampering</strong><span>Firmware bị thay đổi trái phép</span></button>
+                </div>
+            </section>
+        </section>
+
+        <section id="logsTab" class="tab-panel">
+            <section class="panel full-width security-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Log</h2>
+                        <span>Security alerts and rule-based anomaly detection</span>
+                    </div>
+                    <button id="clearLogButton" class="clear-log-button">Clear Log</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Device ID</th>
+                                <th>Type</th>
+                                <th>Severity</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alertsTableBody">
+                            <tr><td colspan="5">No security alerts</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section id="settingsTab" class="tab-panel">
+            <section class="content-grid">
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>Telegram Notification</h2>
+                        <span>Configure alert delivery</span>
+                    </div>
+                    <div class="settings-form">
+                        <div id="telegramStatusCard" class="telegram-status-card inactive">
+                            <strong>Telegram Status</strong>
+                            <span id="telegramStatusText">Loading...</span>
+                        </div>
+                        <label><input id="telegramEnabled" type="checkbox"> Enable Telegram notification</label>
+                        <input id="telegramBotToken" type="password" placeholder="Telegram Bot Token">
+                        <input id="telegramChatId" type="text" placeholder="Telegram Chat ID">
+                        <div class="settings-actions">
+                            <button id="saveTelegramSettingsButton" class="action-button success">Save Telegram</button>
+                            <button id="testTelegramButton" class="action-button">Test Telegram</button>
+                        </div>
+                        <p id="telegramSettingsStatus" class="settings-status">Not loaded</p>
+                    </div>
+                </section>
+
+                <section class="panel ai-panel">
+                    <div class="panel-header">
+                        <h2>Gemini Chat API</h2>
+                        <span>Configure AI assistant provider</span>
+                    </div>
+                    <div class="settings-form">
+                        <div id="geminiStatusCard" class="telegram-status-card inactive">
+                            <strong>Gemini Status</strong>
+                            <span id="geminiStatusText">Gemini not configured</span>
+                        </div>
+                        <input id="geminiApiKey" type="password" placeholder="Gemini API Key">
+                        <input id="geminiModel" type="text" placeholder="Auto model: gemini-1.5-flash">
+                        <div class="settings-actions">
+                            <button id="saveGeminiSettingsButton" class="action-button success">Save Gemini</button>
+                        </div>
+                        <p id="geminiSettingsStatus" class="settings-status">Model tự nhận nếu để trống</p>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <section id="attackProgressModal" class="attack-modal">
+        <div class="attack-modal-card">
+            <div class="panel-header">
+                <div>
+                    <h2 id="attackProgressTitle">Security Demo Progress</h2>
+                    <span id="attackProgressSubtitle">Mô phỏng tiến trình tấn công và phản ứng IDS/IPS</span>
+                </div>
+                <button id="closeAttackProgressButton" class="chat-close-button">×</button>
+            </div>
+            <div id="attackProgressSteps" class="attack-progress-steps"></div>
+            <div class="attack-progress-footer">
+                <span id="attackProgressStatus">Ready</span>
+                <button id="runAttackNowButton" class="action-button danger">Execute Scenario</button>
+            </div>
+        </div>
+    </section>
+
+    <button id="chatBubbleButton" class="chat-bubble-button">AI</button>
+    <section id="chatBubblePanel" class="chat-bubble-panel">
+        <div class="ai-chat-header">
+            <div class="ai-avatar">AI</div>
+            <div>
+                <h2>IoT AI Assistant</h2>
+                <span>Gemini / Local fallback</span>
+            </div>
+            <button id="closeChatButton" class="chat-close-button">×</button>
+        </div>
+        <div class="quick-prompts">
+            <button class="quick-prompt" data-question="Tóm tắt tình trạng hệ thống hiện tại">Tóm tắt hệ thống</button>
+            <button class="quick-prompt" data-question="Thiết bị nào đang có rủi ro?">Thiết bị rủi ro</button>
+            <button class="quick-prompt" data-question="Đề xuất cách xử lý cảnh báo mới nhất">Đề xuất xử lý</button>
+        </div>
+        <div class="chat-box">
+            <div id="chatMessages" class="chat-messages">
+                <div class="chat-message ai">Xin chào, tôi có thể phân tích tình trạng IoT hiện tại. Hãy nhập Gemini key trong Settings nếu muốn dùng AI thật.</div>
+            </div>
+            <div class="chat-input-row">
+                <input id="aiQuestionInput" type="text" placeholder="Nhập câu hỏi phân tích IoT...">
+                <button id="askAiButton" class="send-button">Send</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
