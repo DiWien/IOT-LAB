@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timedelta
 
 import requests
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 from analyzer import VALID_DEVICES, analyze_sensor_data, authenticate_device
@@ -28,6 +28,9 @@ from database import (
     clear_device_mitigation,
     update_device_status,
 )
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DASHBOARD_DIR = os.path.join(BASE_DIR, "dashboard")
 
 app = Flask(__name__)
 CORS(app)
@@ -383,7 +386,12 @@ def check_offline_devices():
 
 @app.route("/")
 def home():
-    return "IoT Monitoring Backend is running"
+    return send_from_directory(DASHBOARD_DIR, "index.html")
+
+
+@app.route("/<path:filename>")
+def dashboard_assets(filename):
+    return send_from_directory(DASHBOARD_DIR, filename)
 
 
 @app.route("/api/iot-data", methods=["POST"])

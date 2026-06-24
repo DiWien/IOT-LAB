@@ -93,17 +93,13 @@ Sau đó chọn kịch bản demo trong menu:
 
 ## Hướng dẫn mở dashboard
 
-Mở file sau bằng trình duyệt:
-
-```text
-dashboard/index.html
-```
-
-Dashboard sẽ tự gọi API backend tại:
+Sau khi chạy backend, mở dashboard bằng trình duyệt tại:
 
 ```text
 http://localhost:8000
 ```
+
+Dashboard và API backend cùng chạy trên port `8000`.
 
 ## Các kịch bản demo
 
