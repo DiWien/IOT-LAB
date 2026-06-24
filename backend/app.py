@@ -40,6 +40,7 @@ OFFLINE_TIMEOUT_SECONDS = 30
 OFFLINE_ALERT_COOLDOWN_SECONDS = 60
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 SETTINGS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "settings.json")
+LOCAL_SETTINGS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "settings.local.json")
 DEFAULT_SETTINGS = {
     "telegram_enabled": os.getenv("TELEGRAM_ENABLED", "false").lower() == "true",
     "telegram_bot_token": os.getenv("TELEGRAM_BOT_TOKEN", ""),
@@ -50,21 +51,23 @@ DEFAULT_SETTINGS = {
 
 
 def load_settings():
-    if not os.path.exists(SETTINGS_PATH):
-        return DEFAULT_SETTINGS.copy()
+    loaded_settings = DEFAULT_SETTINGS.copy()
 
-    try:
-        with open(SETTINGS_PATH, "r", encoding="utf-8") as file:
-            saved_settings = json.load(file)
-        return {**DEFAULT_SETTINGS, **saved_settings}
-    except (OSError, json.JSONDecodeError) as error:
-        print(f"Load settings error: {error}")
-        return DEFAULT_SETTINGS.copy()
+    for path in (SETTINGS_PATH, LOCAL_SETTINGS_PATH):
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as file:
+                loaded_settings.update(json.load(file))
+        except (OSError, json.JSONDecodeError) as error:
+            print(f"Load settings error from {path}: {error}")
+
+    return loaded_settings
 
 
 def save_settings():
     try:
-        with open(SETTINGS_PATH, "w", encoding="utf-8") as file:
+        with open(LOCAL_SETTINGS_PATH, "w", encoding="utf-8") as file:
             json.dump(settings, file, ensure_ascii=False, indent=2)
         return True
     except OSError as error:
